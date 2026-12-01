@@ -5,7 +5,7 @@ and kept append-only from 21 October 2026 to 1 December 2026. Dates in the entri
 corrections were always added as new entries, never by editing earlier ones (for example entry 45a). File, folder,
 script and column names are the **original** names used at the time; `docs/original_names.md` maps them to the names in
 this repository (note that the original `results/k2` is `results/k2_first_run` here and the original `results/k2_v2` is
-`results/k2` here). Commit hashes refer to the original repository. "Review of dd/mm" refers to the supervisor's design
+`results/k2` here). Commit hashes refer to the original repository. In entries 1-55, "(this commit)", "the commit containing this entry" and similar wording in the Commit column refer to the commit of the original repository that added the entry. Entries 56 and 57 were added in this repository, and their "(this commit)" is commit `75b60b4` of this repository. "Review of dd/mm" refers to the supervisor's design
 reviews of the project, and codes such as V1, M1, N1, "decision 3" or "Appendix B1" refer to items of those reviews.
 Category labels that were in Vietnamese in the original result files are given in English.*
 
