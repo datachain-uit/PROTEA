@@ -1,0 +1,17 @@
+run,source,level,n_tests,GO_registered,GO_amended,tests_meeting_registered
+first,B,L0,27,True,False,RANKAVG@k=10; RANKAVG@k=20; RANKAVG@k=50; RANKAVG_RF@k=10; RANKAVG_RF@k=20; TBHTL@k=10; ZS@k=10; ZS@k=20; ZS@k=50
+first,B,L1,27,False,False,
+first,B,L1_noAge,27,False,False,
+first,C,L0,27,False,False,
+first,C,L1,27,False,False,
+first,C,L1_noAge,27,False,False,
+main,B,L0,30,True,False,CORAL@k=10; CORAL@k=20; CORAL@k=50; RANKAVG@k=10; RANKAVG@k=20; RANKAVG_RF@k=10; RANKAVG_RF@k=20; TBHTL@k=10; TBHTL@k=20; ZS@k=10; ZS@k=20
+main,B,L1,27,False,False,
+main,B,L1_core,27,False,False,
+main,B,L1_noAge,27,False,False,
+main,B,L2,27,False,False,
+main,C,L0,30,False,False,
+main,C,L1,27,False,False,
+main,C,L1_core,27,False,False,
+main,C,L1_noAge,27,False,False,
+main,C,L2,27,False,False,

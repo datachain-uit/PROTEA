@@ -1,0 +1,5 @@
+domain,dataset,rows_raw,exact_duplicates_removed,same_person_duplicates_removed,conflicting_label_groups,rows_kept,n_columns,positives,positive_rate
+A,IBM,1470,0,0,0,1470,30,237,0.1612
+B,Job Change,19158,74,0,25,19084,11,4755,0.2492
+C,"HR 14,999",14999,3008,0,0,11991,9,1991,0.166
+D,Babushkin,1129,13,163,0,953,15,486,0.51

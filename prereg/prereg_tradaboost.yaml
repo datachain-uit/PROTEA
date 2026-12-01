@@ -1,0 +1,52 @@
+# English translation of the pre-registration file prereg_trada.yaml (original in Vietnamese, frozen on 28/10/2026).
+# Content, values and dates are unchanged;
+# dates are written day/month/year. File and script names follow the PROTEA layout (see docs/original_names.md;
+# trada_run.py = src/tradaboost_run.py); commit hashes refer to the original project repository.
+#
+# prereg_tradaboost.yaml - pre-registration of the TrAdaBoost comparison family (supervisor review of 25/10/2026, decision 3)
+# MUST be committed before the first run with real labels (tradaboost_run.py without --check-zs or --shuffle-target).
+# Before that commit only --check-zs (compare with the published zero-shot) and --shuffle-target (floor check) may be run.
+frozen_date: "28/10/2026"
+frozen_commit: "62f85fe"                     # filled in at the next commit, before the main run
+basis: >-
+  Supervisor review of 25/10/2026, decision 3. Algorithm: Dai, Yang, Xue & Yu (2007), Boosting for transfer learning,
+  ICML 2007, pp. 193-200, DOI 10.1145/1273496.1273521.
+reason: >-
+  The work closest to this project (Pereira 2025, master's thesis, UNICAMP, DOI 10.47749/t/unicamp.2025.1546748) uses
+  TrAdaBoost between two public HR datasets and reports a higher F1 than Random Forest. A direct comparison is needed.
+scope:
+  gate0: ["A->B", "B->A", "A->C", "C->A"]   # Gate 0 split files; M = 1; k in {10, 20, 50, 100, 200, 500}
+  k2_L0: ["B->A", "C->A"]                  # prereg/splits_A_R30_M5.json; M = 5; k in {10, 20, 50, 100}
+feature_space: >-
+  Shared concepts of the main set of the pair (AB: canon4; AC: core), C1 alignment in both domains as for zero-shot;
+  target-side C1 fitted on the training part of each split, without labels.
+configuration:
+  main: {name: TRADA, init: uniform, n_rounds: 50, base_learner: "decision tree of depth 3", final_rounds: "ceil(N/2)...N"}
+  sensitivity: {name: TRADA_BAL, init: balanced}
+  ranking_score: "sum of ln(1/beta_t)*(P_t(y = 1 | x) - 1/2) over the final rounds"
+  no_hyperparameter_tuning: "any change after seeing the results is recorded in the deviation list and called a new version"
+main_tests:
+  comparison: "TRADA - strongest target-only baseline at the same k (chosen after seeing the results, including TabPFN v2), k in {10, 20, 50}"
+  n_tests: 18                         # 6 settings x 3 values of k
+  test: "paired differences by split (K2: mean over the M draws); 95% CI with the Nadeau-Bengio correction (0.25); Holm over the 18 tests"
+  meets_if: "delta >= 0.02 and Holm-adjusted p < 0.05"
+  relation_to_registered_conclusions: >-
+    Not merged into the registered Holm families of Gate 0 and K2; those conclusions are unchanged. TRADA results are
+    reported separately.
+  conclude_when: "the baseline of that setting includes TabPFN v2"
+secondary_tests:
+  - "TRADA - RF, TRADA - LR, TRADA - ZS on PR-AUC, k in {10, 20, 50, 100}; Holm within the secondary group"
+  - "F1 at the threshold given by the positive rate of the k samples: TRADA - RF (descriptive); for Gate 0 the F1 from the Gate 0 supplement is used"
+  - "TRADA_BAL - strongest target-only baseline (sensitivity to the initialisation)"
+checks_before:
+  zero_shot: "tradaboost_run.py --check-zs: the recomputed zero-shot equals the published results (deviation < 1e-9)"
+  floor: "tradaboost_run.py --shuffle-target --R 5: PR-AUC of TRADA close to the positive rate of the test set"
+known_limitations: >-
+  TrAdaBoost uses only the shared feature space, not the target-specific columns. The F1 threshold here (positive rate
+  of the k samples) may differ from the threshold of the UNICAMP thesis; this must be stated in any comparison.
+known_before_freezing: >-
+  Answer to question 8 of the review of 25/10: before freezing, nobody in the team had run TrAdaBoost on the project
+  data, not even as a trial. The supervisor ran --check-zs and --shuffle-target (R = 3) on a copy of the repository, not
+  with real labels (README of the review code package of 25/10). Already known: the zero-shot and target-only baselines
+  of Gate 0 and K2-L0 (results/gate0/*, results/k2); the C1 sensitivity results (41dc832): zero-shot with C1_MID higher
+  than with C1 in all 4 directions, substantially for A->C (+0.031).

@@ -1,0 +1,124 @@
+# English translation of the pre-registration file prereg_k2.yaml (original in Vietnamese, first registered on 23/10/2026,
+# amended on 24/10/2026 before the amended K2 run). Content, values and dates are unchanged;
+# dates are written day/month/year. File, folder and column names
+# follow the PROTEA layout (see docs/original_names.md); commit hashes refer to the original project repository.
+#
+# prereg_k2.yaml - pre-registration of scenario K2 (feature-poor target domain)
+# Follows the template of Appendix B3 of the supervisor review of 18/10 and items 6.2-6.3 of the review of 22/10.
+# MUST be committed before the first K2 run; every later change is recorded in the deviation list with its commit.
+frozen_date: "23/10/2026"
+frozen_commit: "79a0a4cdb24e8178a5e63dc3c6b013791ed0fab2"   # first version of the pre-registration
+changed_before_running: "23/10/2026 - added the Age options (L1_age) and confirmed 2 points; committed right after 79a0a4c, before the first K2 run"
+questions: [RQ5 (main), RQ2, RQ6]
+
+# ---------------------------------------------------------------------------------------------------------------
+# AMENDMENT 24/10/2026 following the supervisor review of 24/10/2026 (V1, V2, V3, V6, V7; decision 1). Recorded in the
+# deviation list, entries 9-14 (entries 10-14 correspond to items 7-11 of the review; entry 9 answers question 7.1).
+# The version frozen on 23/10 is kept unchanged in the Git history (79a0a4c, d2f1ef5).
+# The K2 run under the version frozen on 23/10 HAD ALREADY BEEN MADE (23-24/10, results in results/k2_first_run,
+# commit 48bf86a) before the review was received; see deviation list entry 9. The amendments were proposed by the
+# supervisor from K2 diagnostics that did not use test labels and from the published Gate 0 results. The main run after
+# the amendment is recorded in results/k2.
+amendment_2410:
+  version: "2410"
+  date: "24/10/2026"
+  basis: "Supervisor review of 24/10/2026, item 6.2 (amendments 7-11) and the supervisor's patch sua_doi_k2_tu_e689490.patch"
+  amendment_commit_before_running: "0c842858ff7cd2fbdb263971ceff9d2c5aedd5ab" # 24/10/2026 21:30, before the amended K2 run (results/k2)
+  items: [tie_rule, go_rule, "schemas.L1_core, schemas.L2", h5_test, floor_check, secondary_metrics]
+
+target: ibm                      # A, 1,470 rows, positive rate 0.161
+sources: [jobchange, hr14999]    # B (19,084 rows after de-duplication), C (11,991 rows after de-duplication); each source run separately
+k_grid: [10, 20, 50, 100]        # review of 22/10, item 6.3 (k <= 100)
+repeats: 30                      # the same 30 train/test splits as Gate 0
+draws_per_split: 5               # M = 5 draws of the k samples; averaged within each split before testing
+splits_file: prereg/splits_A_R30_M5.json
+splits_sha256: c0af5426d07c7ae9e1b6683d6a7181bd22b58cabf14a259d65b0d85c313c547b
+splits_rule: "draw m = 0 equals Gate 0 (RandomState(10000 + r)); m >= 1 uses RandomState(10000 + 1000*m + r)"
+
+primary_metric: pr_auc
+secondary_metrics: [auc_roc, brier, ece, f1, gmean]
+f1_gmean_threshold: "the ceil(pi_hat*n_test) highest scores are labelled positive, pi_hat = positive rate of the k training samples; test labels are not used; not computed for zero-shot (amendment 24/10, V7)"
+practical_threshold: 0.02
+mde_pr_auc:                      # expected MDE (80% power) = upper bound taken from Gate 0 in the same direction, M = 1 (gate0_mde.csv)
+  B_to_A: {k10: 0.066, k20: 0.074, k50: 0.073}
+  C_to_A: {k10: 0.088, k20: 0.098, k50: 0.112}
+  note: "the actual MDE of K2 is recomputed after the run and reported with every conclusion"
+alpha: 0.05
+ci: "Nadeau-Bengio corrected, n_test/n_train = 0.25, t(R-1)"
+multiple_testing: "Holm within each family (source x schema level x comparison family); for GO: family = all transfer methods x k <= 50 of one (source, level)"
+go_rule: "there exist a transfer method and k <= 50 with delta(transfer - strongest target-only baseline) >= 0.02 and Holm-adjusted p < 0.05 (family: all transfer methods x k <= 50 of one (source, level)); and that method shows no negative transfer beyond 0.01 at k = 100. The CI not adjusted for multiplicity is still reported as a description. A GO conclusion is given only once TabPFN v2 is available; before that it is preliminary (amendment 24/10, V2; decision 3)"
+go_rule_frozen_2310: "there exists k <= 50 with delta(transfer - strongest target-only baseline) >= 0.02 and a CI excluding 0; and no negative transfer beyond 0.01 at k = 100"
+
+schemas:
+  file: prereg/k2_concepts.json    # built by k2_concepts.py; sha256 of the original Vietnamese file = 3943e1577078735c966431179c4c603c6aeeb036151684a97647f24a4cd3df49
+  sha256: e364bcf7c5fcfc35f4b530682d1fdd978757c15a500aaf68ca5cadf39705fb5d   # English translation of that file (same concept lists), checked by k2_run.py
+  L0: shared_concepts_only         # B: male, gender_other_missing, education, experience, training | C: satisfaction, evaluation, tenure, promoted_5y, pay
+  L1: concepts_in_at_least_2_public_datasets   # 12 IBM columns: Age, Department, Education, Gender, JobSatisfaction, MonthlyIncome,
+                                               # OverTime, PerformanceRating, TotalWorkingYears, TrainingTimesLastYear,
+                                               # YearsAtCompany, YearsSinceLastPromotion
+  L1_shared_with_source:
+    B: [male, gender_other_missing, education, experience, training, tenure]
+    C: [tenure, satisfaction, evaluation, promoted_5y, pay, overtime, dept_sales, dept_hr]
+  L2: all_target_features          # amendment 24/10 (V3): RUN IN K2 with the same 30 splits x 5 draws; shared concept set of Gate 0
+                                   # (= the L0 set); draw 0 must equal Gate 0 for the methods that do not depend on the tie rule
+  L1_core: l1_target_columns_with_L0_concepts   # amendment 24/10 (V3): IBM columns of L1, source model on the shared concept set of L0;
+                                               # the chain L0 -> L1_core -> L2 keeps the source model fixed. L1 (extended set) stays the main level of RQ5
+  L1_age:                         # Age enters L1 only thanks to Babushkin (D, exploratory) - both options fixed before running (L1_core keeps Age as L1)
+    main: "L1 keeps Age (exact rule: at least 2 of the 4 public datasets A, B, C, D)"
+    sensitivity: "L1 without Age (counting only A, B, C); reported next to the main version, not chosen by the results"
+  not_chosen_by_performance: true  # if other levels are tried, all are reported
+target_features_rule: "target-only models see only the IBM columns of the schema level considered; numeric: median + z-score, categorical: one-hot; fitted on the k samples"
+alignment_C1: "rank-normalised shared concepts, fitted separately on the training part of each domain, without labels (assumption N9: the target organisation has complete records but few labels)"
+source_model: "LR(C = 1) on the shared concepts of the schema level, C1 alignment, trained on the whole source domain"
+
+methods:
+  target_only: [LR, RF, XGB, CAT, STACK, TabPFN, LightGBM, AdaBoost]   # default hyperparameters as in Gate 0; LightGBM, AdaBoost library defaults
+  target_only_small_k:            # M7: parameter set for k <= 50, reported NEXT TO the default version (not replacing it)
+    XGB: {n_estimators: 100, max_depth: 2, learning_rate: 0.1, min_child_weight: 0.01}   # confirmed by Minh and Thien on 23/10/2026
+  target_preselected:             # M1: preselected target-only baseline, used for reporting
+    candidates: [LR, RF, XGB, CAT, LightGBM, AdaBoost]                  # STACK, TabPFN excluded because of the cost of nested cross-validation
+    cv: "stratified, number of folds = min(3, n_positive, n_negative), mean PR-AUC on the k samples themselves"
+    fallback_if_folds_lt_2: RF    # based on Gate 0 (RF strongest at k <= 20 with target IBM)
+  transfer: [ZS, STK_LR, STK_XGB, OFF_XGB, DAUME_LR, RANKAVG, ANCHOR_LR, RANKAVG_RF]
+  transfer_L0_only: [CORAL]       # L0 is homogeneous transfer; DANN is optional
+  control: [ZS_SHUF, STK_LR_SHUF, RANKAVG_SHUF, ANCHOR_LR_SHUF, RANKAVG_RF_SHUF]   # shuffled source labels, seed 0
+  tbhtl:                          # RQ6, specification docs/tbhtl_v0_spec.md
+    full: TBHTL_v0                # C1 + C2 + C4; lam_s in {0.1, 1, 10, 100, 1e4} chosen by CV (log-loss) on the k samples, tie -> largest lambda; lam_p = 1
+                                  # (version frozen on 23/10: CV by PR-AUC, tie -> smallest lambda; changed per V1, review of 24/10)
+    ablations: [minus_C1, minus_C2, minus_C4_eq_ANCHOR_LR]
+    control: TBHTL_v0_SHUF
+
+tie_rule:                         # amendment 24/10 (V1): when cross-validation scores tie, do not default to "no transfer"
+  RANKAVG: "tie -> w closest to 0.5 (gate0_pair.TIE_RULE = neutral)"
+  RANKAVG_RF: "tie -> w closest to 0.5"
+  TBHTL_v0: "lambda_s by mean log-loss on the validation folds; tie -> largest lambda"
+  PRESEL: "tie -> RF (the registered fallback model)"
+  report: "tie rate and distribution of w, lambda_s by k (results/k2/k2_ties.csv)"
+  gate0: "Gate 0 keeps the old rule (gate0_pair.py --tie first, default) to reproduce the reported numbers; --tie neutral is a sensitivity analysis"
+
+h5_test:                          # amendment 24/10 (V3): the H5 test fixed before running
+  benefit: "PR-AUC(method) - PR-AUC(PRESEL) at the same level, paired by split (after averaging the M draws)"
+  methods: [TBHTL_v0, RANKAVG_RF]
+  k: [10, 20, 50]
+  main_comparison: "L0 - L2"
+  trend_comparisons: ["L0 - L1_core", "L1_core - L2"]
+  test: "95% CI with the Nadeau-Bengio correction; separate Holm for each comparison type (family: 2 methods x 3 k x 2 sources)"
+  supports_H5: "at least one L0 - L2 difference positive with Holm-adjusted p < 0.05"
+  rejects: "no L0 - L2 difference significantly positive after Holm; report the MDE as well"
+
+floor_check:                      # amendment 24/10 (V6, M8): --shuffle-target, run before the main run
+  how: "permute the test labels of each split (seed 12345 + r) and permute the labels within the k samples (keeping the number of positives)"
+  scope: "R = 5, M = 2, both sources, all levels"
+  pass_if: "mean PR-AUC of every method close to the positive rate of the test set (about 0.16), no method clearly above chance"
+  result: "PASSED (24/10/2026, commit 0c84285, configuration 9114f8ed): mean PR-AUC of the 27 methods 0.164-0.184 (expected PR-AUC of random scores about 0.174 with 47/294 positives), AUC-ROC 0.490-0.523; by (source, level) 0.171-0.176 (results/k2/k2_floor_check.csv)"
+
+comparisons:
+  - "each transfer method - strongest target-only baseline (chosen after seeing the results) -> GO"
+  - "each transfer method - preselected target-only baseline -> report"
+  - "TBHTL_v0 - best transfer baseline (RQ6); TBHTL_v0 - each ablation; TBHTL_v0 - TBHTL_v0_SHUF"
+  - "H5: the test in h5_test (L0 - L2 main; L0 - L1_core, L1_core - L2 trend)"
+
+expectations:                     # [Inference] review of 22/10: written in advance for comparison, not used to choose the design
+  - "L0, source B: LR on 4 concepts in domain A about 0.645 AUC-ROC, zero-shot from B about 0.630 -> where transfer has its clearest chance at small k"
+  - "L1: target-only RF may be stronger than LR at small k; the linear TB-HTL may not win - reported anyway"
+estimated_time: "3-6 CPU hours for both sources (M = 5); TabPFN v2 < 1 GPU hour. After the amendment of 24/10 (5 levels): about 6-8 CPU hours; TabPFN v2 1-2 GPU hours"

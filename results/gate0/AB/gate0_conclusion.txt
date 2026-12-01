@@ -1,0 +1,3 @@
+A: PIVOT
+B: PIVOT
+has_TabPFN: True

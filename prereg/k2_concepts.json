@@ -1,0 +1,190 @@
+{
+ "rule": "(fixed before running K2, not chosen by performance):\n  Target A (IBM); sources B (Job Change) and C (HR 14,999), each source run separately.\n  - Concept = an IBM column (or one value of a categorical column) that appears in the mapping table of at least one pair in pairs.py.\n  - A concept is \"present in\" dataset X if the mapping table A <-> X has it (in any concept set of the pair, except the\n    \"consistent\" set, which was chosen after looking at labels).\n  - L0(source): exactly the registered MAIN concept set of pair A <-> source (B: the 4 concepts of canon4; C: the 5\n                concepts of core, including the reversed tenure).\n  - L1        : concepts present in at least 2 of the 4 public datasets (A, B, C, D). The target sees only the matching IBM columns.\n                Shared part with the source at L1 = every concept of pair A <-> source that lies in L1.\n  - L2        : all features (the Gate 0 setting, used as a reference, not rerun).\n  Target-only models see only the IBM columns of the schema level being considered.",
+ "target": "A",
+ "sources": {
+  "B": {
+   "L0": {
+    "shared_concepts": [
+     "male",
+     "gender_other_missing",
+     "education",
+     "experience",
+     "training"
+    ],
+    "target_ibm_columns": [
+     "Education",
+     "Gender",
+     "TotalWorkingYears",
+     "TrainingTimesLastYear"
+    ]
+   },
+   "L1": {
+    "shared_concepts": [
+     "male",
+     "gender_other_missing",
+     "education",
+     "experience",
+     "training",
+     "tenure"
+    ],
+    "target_ibm_columns": [
+     "Age",
+     "Department",
+     "Education",
+     "Gender",
+     "JobSatisfaction",
+     "MonthlyIncome",
+     "OverTime",
+     "PerformanceRating",
+     "TotalWorkingYears",
+     "TrainingTimesLastYear",
+     "YearsAtCompany",
+     "YearsSinceLastPromotion"
+    ]
+   },
+   "L2": {
+    "note": "all IBM features - the Gate 0 setting (results/gate0/AB, results/gate0/AC), not rerun"
+   }
+  },
+  "C": {
+   "L0": {
+    "shared_concepts": [
+     "satisfaction",
+     "evaluation",
+     "tenure",
+     "promoted_5y",
+     "pay"
+    ],
+    "target_ibm_columns": [
+     "JobSatisfaction",
+     "MonthlyIncome",
+     "PerformanceRating",
+     "YearsAtCompany",
+     "YearsSinceLastPromotion"
+    ]
+   },
+   "L1": {
+    "shared_concepts": [
+     "tenure",
+     "satisfaction",
+     "evaluation",
+     "promoted_5y",
+     "pay",
+     "overtime",
+     "dept_sales",
+     "dept_hr"
+    ],
+    "target_ibm_columns": [
+     "Age",
+     "Department",
+     "Education",
+     "Gender",
+     "JobSatisfaction",
+     "MonthlyIncome",
+     "OverTime",
+     "PerformanceRating",
+     "TotalWorkingYears",
+     "TrainingTimesLastYear",
+     "YearsAtCompany",
+     "YearsSinceLastPromotion"
+    ]
+   },
+   "L2": {
+    "note": "all IBM features - the Gate 0 setting (results/gate0/AB, results/gate0/AC), not rerun"
+   }
+  }
+ },
+ "L1_ibm_columns": [
+  "Age",
+  "Department",
+  "Education",
+  "Gender",
+  "JobSatisfaction",
+  "MonthlyIncome",
+  "OverTime",
+  "PerformanceRating",
+  "TotalWorkingYears",
+  "TrainingTimesLastYear",
+  "YearsAtCompany",
+  "YearsSinceLastPromotion"
+ ],
+ "L1_keys": [
+  "Age",
+  "Department=Human Resources",
+  "Department=Sales",
+  "Education",
+  "Gender",
+  "JobSatisfaction",
+  "MonthlyIncome",
+  "OverTime",
+  "PerformanceRating",
+  "TotalWorkingYears",
+  "TrainingTimesLastYear",
+  "YearsAtCompany",
+  "YearsSinceLastPromotion"
+ ],
+ "datasets_with_key": {
+  "Age": [
+   "A",
+   "D"
+  ],
+  "Department=Human Resources": [
+   "A",
+   "C",
+   "D"
+  ],
+  "Department=Sales": [
+   "A",
+   "C",
+   "D"
+  ],
+  "Education": [
+   "A",
+   "B"
+  ],
+  "Gender": [
+   "A",
+   "B",
+   "D"
+  ],
+  "JobSatisfaction": [
+   "A",
+   "C"
+  ],
+  "MonthlyIncome": [
+   "A",
+   "C"
+  ],
+  "OverTime": [
+   "A",
+   "C"
+  ],
+  "PerformanceRating": [
+   "A",
+   "C"
+  ],
+  "TotalWorkingYears": [
+   "A",
+   "B"
+  ],
+  "TrainingTimesLastYear": [
+   "A",
+   "B"
+  ],
+  "YearsAtCompany": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ],
+  "YearsSinceLastPromotion": [
+   "A",
+   "C"
+  ]
+ },
+ "L1_only_via_D": [
+  "Age"
+ ],
+ "note_D": "Babushkin (D) is exploratory; the keys present only thanks to D are listed in L1_only_via_D",
+ "sha256_8": "7dbb29bb"
+}

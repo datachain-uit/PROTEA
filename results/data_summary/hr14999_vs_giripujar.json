@@ -1,0 +1,93 @@
+{
+ "purpose": "Compare the HR 14,999 file used with the giripujar version (deviation list, entry 54)",
+ "bytes_used": {
+  "size_bytes": 566778,
+  "sha256": "2510e274a90547f34c7b0db5a4ab70282c2710eb54252f14921bf980b81a928c",
+  "bom_utf8": false,
+  "decodes_as_utf8": true,
+  "n_CRLF": 14999,
+  "n_LF_only": 0,
+  "n_CR_only": 0,
+  "ends_with_newline": false,
+  "n_double_quotes": 0,
+  "header_line": "satisfaction_level,last_evaluation,number_project,average_montly_hours,time_spend_company,Work_accident,left,promotion_last_5years,sales,salary"
+ },
+ "bytes_public": {
+  "size_bytes": 566785,
+  "sha256": "75c3fa1a5a31d0d13ec70365cd5e1bf2ac6e5fcb4493a7f8a59ddc91d84200e9",
+  "bom_utf8": false,
+  "decodes_as_utf8": true,
+  "n_CRLF": 15000,
+  "n_LF_only": 0,
+  "n_CR_only": 0,
+  "ends_with_newline": true,
+  "n_double_quotes": 0,
+  "header_line": "satisfaction_level,last_evaluation,number_project,average_montly_hours,time_spend_company,Work_accident,left,promotion_last_5years,Department,salary"
+ },
+ "first_differing_byte": 131,
+ "table_used": {
+  "n_rows": 14999,
+  "n_columns": 10,
+  "column_names_after_renaming": [
+   "satisfaction_level",
+   "last_evaluation",
+   "number_project",
+   "average_montly_hours",
+   "time_spend_company",
+   "Work_accident",
+   "left",
+   "promotion_last_5years",
+   "Department",
+   "salary"
+  ]
+ },
+ "table_public": {
+  "n_rows": 14999,
+  "n_columns": 10,
+  "column_names": [
+   "satisfaction_level",
+   "last_evaluation",
+   "number_project",
+   "average_montly_hours",
+   "time_spend_company",
+   "Work_accident",
+   "left",
+   "promotion_last_5years",
+   "Department",
+   "salary"
+  ]
+ },
+ "same_column_names_after_renaming": true,
+ "n_rows_equal_at_same_position": 14999,
+ "same_order_and_content": true,
+ "n_rows_matched_ignoring_order_text": 14999,
+ "n_rows_matched_ignoring_order_value": 14999,
+ "only_order_differs": false,
+ "all_cells_equal_as_text": true,
+ "all_cells_equal_as_value": true,
+ "deduplication": {
+  "used": {
+   "rows_raw": 14999,
+   "dup_removed": 3008,
+   "conflict_groups": 0,
+   "rows": 11991,
+   "pos": 1991,
+   "positive_rate": 0.166041
+  },
+  "public": {
+   "rows_raw": 14999,
+   "dup_removed": 3008,
+   "conflict_groups": 0,
+   "rows": 11991,
+   "pos": 1991,
+   "positive_rate": 0.166041
+  }
+ },
+ "git_head": "89a5717f40d061564966c20de0085abd6fcefe95",
+ "git_dirty": false,
+ "git_status": "",
+ "python": "3.13.5",
+ "pandas": "2.3.3",
+ "platform": "Windows-10-10.0.19045-SP0",
+ "started": "2026-12-01 19:32:53 +0700"
+}

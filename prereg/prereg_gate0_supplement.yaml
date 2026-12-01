@@ -1,0 +1,72 @@
+# English translation of the pre-registration file prereg_g0_bo_sung.yaml (original in Vietnamese, frozen on 31/10/2026).
+# Content, values and dates are unchanged;
+# dates are written day/month/year. File, folder and script names follow the PROTEA layout (see docs/original_names.md;
+# g0_bo_sung.py = src/gate0_supplement.py with modes moi = new, chi_so = metrics, muc_san = floor); commit hashes refer to
+# the original project repository.
+#
+# prereg_gate0_supplement.yaml - pre-registration of the Gate 0 supplement (item 6.4 of the supervisor review of 22/10;
+# M1, M7, M8 of the review of 18/10; deadline moved to 22:00 on 01/11 by decision 1 of the review of 30/10).
+# MUST be committed before the run with real labels. Before that commit only these may be run:
+# gate0_supplement.py new --check (reproduces the published LR, RF) and gate0_supplement.py floor.
+frozen_date: "31/10/2026"
+frozen_commit: "f3ae09e"                     # filled in at the next commit (commit B), before the main run
+performed_by: "Pham Xuan Thien (CauBe9x)"
+basis: >-
+  Review of 22/10, item 6.4: LightGBM, AdaBoost in the Gate 0 learning curves for the four targets; Brier, ECE, F1, G-Mean
+  at a threshold chosen on the k samples for every method, from the raw predictions; target-only baseline preselected by
+  cross-validation (M1), reported next to the strongest baseline chosen after the fact; an XGBoost parameter set for small
+  k (M7), both versions reported; a shuffled-target-label check at least for B->A (M8).
+  Review of 24/10, item 7: reuse the functions already in k2_run.py. Review of 30/10, item 7.4: F1 of the Gate 0 baselines
+  is used for the TrAdaBoost comparison table with the UNICAMP thesis.
+relation_to_registered_conclusions: >-
+  Does not change the registered PIVOT conclusion of Gate 0, the Gate 0 Holm family or the "strongest target-only"
+  baseline used in the GO tests. The new methods and new metrics are only reported next to the original results
+  (descriptive). If a new method is higher than the strongest baseline used, it is reported as a sensitivity analysis of
+  the conclusion, and GO is not recomputed.
+scope:
+  targets: [A, B, C, D]               # the four targets of the three pairs AB, AC, AD; Gate 0 split files (A shared by the three pairs)
+  split_files: {A: results/gate0/AB/splits_A_R30.json, B: results/gate0/AB/splits_B_R30.json,
+                C: results/gate0/AC/splits_C_R30.json, D: results/gate0/AD/splits_D_R30.json}
+  R: 30
+  k: ["10", "20", "50", "100", "200", "500", "full"]
+  features: "all target features, preprocessing onehot_pre of gate0_pair.py fitted on the k samples (as in the Gate 0 learning curves)"
+new_methods:
+  LightGBM: "k2_run.lgbm: default LGBMClassifier, random_state = split; every k"
+  AdaBoost: "k2_run.ada: default AdaBoostClassifier, random_state = split; every k"
+  XGB_SMALLK: "k2_run.xgb_small: target_only_small_k parameters of prereg_k2.yaml (n_estimators 100, max_depth 2, learning_rate 0.1, min_child_weight 0.01); k <= 50 only; reported next to the default XGB"
+  PRESEL: "k2_run.preselect: candidates LR, RF, XGB, CAT, LightGBM, AdaBoost; stratified cross-validation with min(3, n_positive, n_negative) folds on the k samples, PR-AUC; tie or < 2 folds -> RF; k = 10 ... 500 (no k = all)"
+metrics:
+  main: "PR-AUC; secondary AUC-ROC (as in Gate 0)"
+  additional: >-
+    Brier and ECE (10 equal-width bins, k2_run.brier_ece) on probabilities: used directly for methods that output
+    probabilities; through a sigmoid for methods that output a logit or margin (ZS, ZS_SHUF, ANCHOR_LR, ANCHOR_LR_SHUF,
+    OFF_XGB); not applicable to methods that output rank scores (RANKAVG, RANKAVG_RF and their _SHUF versions). F1 and
+    G-Mean (k2_run.f1_gmean_at_prior): the ceil(pi_hat*n) highest scores are labelled positive, pi_hat = positive rate of
+    the k samples (k = all: of the training part); not for zero-shot.
+  existing_methods: >-
+    Computed from the raw predictions saved when Gate 0 was run (du_doan_tho_gate0.zip on the project Drive, not put in
+    the repository), pairs AB, AC, AD with the main concept set (excluding AC_consistent). Scores in the raw prediction
+    files are rounded to 5 digits, so the recomputed PR-AUC may differ from the published results by up to about 0.005;
+    the report tables use the published PR-AUC, the new metrics come from the raw predictions.
+checks_before:
+  pipeline: "gate0_supplement.py new --check: LR and RF recomputed with the script's pipeline equal the published Gate 0 values (deviation < 1e-9)"
+  floor: >-
+    gate0_supplement.py floor --R 5: direction B->A, shuffled test labels (RandomState 12345 + split) and shuffled labels
+    within the k samples (keeping both classes), every Gate 0 target-only and transfer method except TabPFN, plus
+    LightGBM, AdaBoost, XGB_SMALLK, PRESEL; PR-AUC must be close to the positive rate (0.16).
+report:
+  - "Gate 0 learning curves of the four targets with LightGBM, AdaBoost, XGB_SMALLK, PRESEL added; constant-prediction (degenerate) cells marked"
+  - "PRESEL next to the strongest target-only baseline chosen after seeing the results, by k and target; frequency of the chosen models"
+  - "Brier, ECE, F1, G-Mean by method x k for the six directions (descriptive, no tests)"
+  - "Floor check B->A"
+known_before_freezing: >-
+  PR-AUC and AUC-ROC of every published Gate 0 method (results/gate0/*). In K2 (target A, not Gate 0): LightGBM at
+  k = 10, 20 and XGBoost at k = 10 give constant predictions (deviation list entry 17); PRESEL has been run in K2
+  (k2_presel_choice.csv). Nobody has run LightGBM, AdaBoost, XGB_SMALLK or PRESEL on the Gate 0 split files, and nobody
+  has computed Brier, ECE, F1, G-Mean from the Gate 0 raw predictions. On 30/10 Thien downloaded the raw predictions and
+  recomputed PR-AUC (PR-AUC only, already published) for pairs AB, AC to check the file (largest deviation 0.0047 due to
+  rounding).
+known_limitations: >-
+  Brier and ECE of methods that output a logit are computed after a sigmoid, so they also reflect the scale mismatch of the
+  scores; F1 and G-Mean at the positive-rate threshold may differ from the thresholds of other papers (for example the 0.5
+  threshold of the UNICAMP thesis).

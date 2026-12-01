@@ -1,0 +1,49 @@
+# English translation of the pre-registration file prereg_c1_do_nhay.yaml (original in Vietnamese, frozen on 26/10/2026).
+# Content, values and dates are unchanged;
+# dates are written day/month/year. File and script names follow the PROTEA layout (see docs/original_names.md;
+# c1_do_nhay.py = src/c1_sensitivity.py); commit hashes refer to the original project repository.
+#
+# prereg_c1_sensitivity.yaml - pre-registration of the sensitivity analysis of the C1 alignment (supervisor review of
+# 26/10/2026, decision 2). MUST be committed before the main run (c1_sensitivity.py without --check-zs or --shuffle-target).
+# Before that commit only --check-zs (recompute the published zero-shot) and --shuffle-target (floor check) may be run.
+frozen_date: "26/10/2026"
+frozen_commit: "1d99e32"                     # filled in at the next commit, before the main run
+performed_by: "Pham Xuan Thien (CauBe9x); reviewed by Minh"
+reason: >-
+  EDA of 25/10 (Thien) and the supervisor's check: C1 (QuantileTransformer, zero_shot_pair.Enc("rank")) pushes the
+  smallest and largest values of concepts with few levels to about +-5.2. Share of rows with |z| > 5: IBM evaluation 100%,
+  satisfaction 51%, education 15%, experience 15%; HR 14,999 pay 56%, tenure 25%; Job Change experience 20%. Rank
+  correlation between the zero-shot scores with C1 and with C1_MID on IBM: 0.88 (source Job Change), 0.86 (source
+  HR 14,999). These numbers do not use target labels.
+main_design_unchanged: "the registered C1 is kept for every main analysis of Gate 0, the zero-shot experiment and K2"
+variant: >-
+  C1_MID: for continuous columns, z = Phi^-1((number of values < v + number of values <= v) / 2n), clipped to
+  [0.5/n; 1 - 0.5/n]; fitted on exactly the data C1 is fitted on (source: the whole source domain; target: the training
+  part of each split, without labels); missing values filled with the median of the fitting data; binary columns kept as in C1.
+source_model: "LR(C = 1) as in Gate 0, retrained on the source concepts aligned with C1_MID"
+scope: ["A->B", "B->A", "A->C", "C->A"]     # main concept sets: AB canon4; AC core; Gate 0 split files; R = 30
+note_K2_L0: "the K2-L0 zero-shot (target A, sources B and C) equals the Gate 0 zero-shot of B->A and C->A"
+main_tests:
+  comparison: "ZS_MID - ZS_C1, PR-AUC, paired by split"
+  n_tests: 4
+  test: "95% CI with the Nadeau-Bengio correction (0.25); Holm over the 4 tests"
+  conclusion: "C1 has a substantial effect on zero-shot when |delta| >= 0.02 and Holm-adjusted p < 0.05"
+secondary_tests:
+  - "ZS_MID - strongest target-only baseline at k in {10, 20, 50}: Gate 0 (4 directions) and K2-L0 (2 sources); Holm within each setting; descriptive"
+  - "The same tests with ZS_C1 for comparison; AUC-ROC; rank correlation between the two zero-shot scores (no labels)"
+relation_to_registered_conclusions: >-
+  Does not change the registered conclusions of Gate 0, the zero-shot experiment, K2 and the TrAdaBoost family. If the
+  effect is substantial, it is reported as a threat to the validity of the comparisons that use C1 and included in the
+  limitations.
+checks_before:
+  zero_shot: "c1_sensitivity.py --check-zs: ZS_C1 equals Gate 0 (deviation < 1e-9) for both pairs"
+  floor: "c1_sensitivity.py --shuffle-target --R 5: PR-AUC of ZS_C1 and ZS_MID close to the positive rate"
+known_before_freezing: >-
+  The published PR-AUC of ZS_C1 (Gate 0). The zero-shot experiment already had zero-shot without alignment (source scale
+  applied to the target, encoding "std"), 10 splits: B->A 0.275 against 0.272 with C1; A->B 0.272 against 0.328; C->A
+  0.175 against 0.196; A->C 0.232 against 0.181. The rank correlation ZS_C1-ZS_MID (no labels) is in field reason and in
+  the README. Nobody has looked at the PR-AUC of ZS_MID (the supervisor ran it only with shuffled labels). Answer to
+  question 8.1 of the review of 26/10 (deviation list entry 20): (a) the zero-shot experiment v2 has encodings std (no
+  alignment) and rank (C1), with the numbers above; (b) K2 has the TB-HTL ablation -C1, which uses the source score on the
+  source scale (s_std) as offset; the PR-AUC of this score alone was not recorded as a zero-shot method, but the
+  TBHTL_mC1 results have been seen; (c) zero-shot with C1_MID or one-hot has never been computed on Gate 0 or K2.

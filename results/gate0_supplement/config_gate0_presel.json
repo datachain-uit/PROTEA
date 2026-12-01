@@ -1,0 +1,43 @@
+{
+ "purpose": "Gate 0: transfer - PRESEL (deviation list, entry 46)",
+ "ratio": 0.25,
+ "ks": [
+  "10",
+  "20",
+  "50"
+ ],
+ "methods": [
+  "ZS",
+  "STK_LR",
+  "STK_XGB",
+  "OFF_XGB",
+  "DAUME_LR",
+  "RANKAVG",
+  "ANCHOR_LR",
+  "RANKAVG_RF"
+ ],
+ "git_head": "555a11884b1d42d3e698e14f5e00d5e0ac0de6f5",
+ "git_dirty": false,
+ "git_status": "",
+ "python": "3.13.5",
+ "pandas": "2.3.3",
+ "platform": "Windows-10-10.0.19045-SP0",
+ "started": "2026-11-24 16:21:00 +0700",
+ "inputs": [
+  "results/g0_23\\results_g0_23_44c64e04_TabPFN.csv",
+  "results/g0_23\\results_g0_23_44c64e04_extra.csv",
+  "results/g0_23\\results_g0_23_6f2142bf_cpu.csv",
+  "results/g0_23\\results_g0_AB_76199ef8_tbhtl.csv",
+  "results/g0_23\\results_g0_AB_8cbc7623_rankrf.csv",
+  "results/g0_bo_sung/results_moi_A.csv",
+  "results/g0_bo_sung/results_moi_B.csv",
+  "results/g0_AC\\results_g0_AC_49df37eb_TabPFN.csv",
+  "results/g0_AC\\results_g0_AC_49df37eb_cpu.csv",
+  "results/g0_AC\\results_g0_AC_49df37eb_rankrf.csv",
+  "results/g0_bo_sung/results_moi_C.csv",
+  "results/g0_AD\\results_g0_AD_083937b0_TabPFN.csv",
+  "results/g0_AD\\results_g0_AD_083937b0_cpu.csv",
+  "results/g0_AD\\results_g0_AD_083937b0_rankrf.csv",
+  "results/g0_bo_sung/results_moi_D.csv"
+ ]
+}

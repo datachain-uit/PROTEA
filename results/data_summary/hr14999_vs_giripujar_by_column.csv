@@ -1,0 +1,11 @@
+comparison,column,numeric_column,n_cells_differing_as_text,n_cells_differing_as_number,n_cells_differing_only_in_spelling,examples
+original_order,satisfaction_level,True,0,0.0,0.0,
+original_order,last_evaluation,True,0,0.0,0.0,
+original_order,number_project,True,0,0.0,0.0,
+original_order,average_montly_hours,True,0,0.0,0.0,
+original_order,time_spend_company,True,0,0.0,0.0,
+original_order,Work_accident,True,0,0.0,0.0,
+original_order,left,True,0,0.0,0.0,
+original_order,promotion_last_5years,True,0,0.0,0.0,
+original_order,Department,False,0,,,
+original_order,salary,False,0,,,
