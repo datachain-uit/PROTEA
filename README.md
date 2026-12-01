@@ -177,8 +177,8 @@ Result files and the parts of the paper they support:
 | Fig. 3, Sect. 5.3: Gate 0 learning curves up to k = 500 and test positive rates | `results/gate0_summary/learning_curves.csv`, `results/gate0_summary/learning_curves_positive_rate.csv`; `results/gate0/*/gate0_learning_curve_table.csv` |
 | Sect. 5.4: RQ4 (12 tests) and RQ5 (TB-HTL against the best transfer method) | `results/k2/k2_h5.csv`; families "RQ6: TB-HTL - best transfer" and "RQ6: ablation TB-HTL" of `results/k2/k2_tests.csv` (RQ5 in the paper) |
 | Sect. 5.5: TrAdaBoost (18 tests) | `results/tradaboost/tradaboost_tests.csv` |
-| Sect. 5.6: C1 versus C1_MID; CORAL at L0; PRESEL in 12 cases | `results/c1_sensitivity/c1_main_tests.csv`, `results/c1_sensitivity/c1_secondary_tests.csv`; `results/k2_coral/coral_covariance_split_summary.csv`, `results/k2_coral/concept_variance.csv`; `results/gate0_supplement/` |
-| Sect. 3: independent re-run on a second operating system | `docs/deviation_list.md`, entries 22, 26, 27, 38, 42, 43 |
+| Sect. 5.6: C1 versus C1_MID; CORAL at L0; PRESEL in 12 cases | `results/c1_sensitivity/c1_main_tests.csv`, `results/c1_sensitivity/c1_secondary_tests.csv` (Gate 0 rows; for the K2-L0 rows see deviation entry 56); `results/k2_coral/coral_covariance_split_summary.csv`, `results/k2_coral/concept_variance.csv`; `results/gate0_supplement/` |
+| Sect. 3: independent re-run on a second machine | `docs/deviation_list.md`, entries 22, 26, 27, 38, 42, 43 |
 | Sect. 6: PR-AUC of the strongest baseline with 10 labels and the gain from 10 more labels | `results/gate0/*/gate0_learning_curve_table.csv`, `results/gate0_summary/learning_curves.csv` |
 
 `results/k2_first_run/` holds the K2 run made under the rule as first registered; its aggregated files were produced by
