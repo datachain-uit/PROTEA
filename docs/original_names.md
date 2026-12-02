@@ -61,6 +61,7 @@ files of the original runs, to the names used here.
 | `results/g0_23` | `results/gate0/AB` |
 | `results/g0_AC` | `results/gate0/AC` |
 | `results/g0_AD` | `results/gate0/AD` |
+| `results/g0_AC_consistent` | `results/gate0_AC_without_tenure` |
 | `results/g0_bo_sung` | `results/gate0_supplement` |
 | `results/g0_tie_neutral` | `results/gate0_tie_neutral` |
 | `results/tong_hop_cap` | `results/gate0_summary` |
@@ -145,6 +146,15 @@ translated files of this repository. Rerunning a script here produces a differen
 | `results/g0_AD/results_g0_AD_083937b0_rankrf.csv` | `results/gate0/AD/results_gate0_AD_083937b0_rankrf.csv` |
 | `results/g0_AD/splits_A_R30.json` | `results/gate0/AD/splits_A_R30.json` |
 | `results/g0_AD/splits_D_R30.json` | `results/gate0/AD/splits_D_R30.json` |
+| `results/g0_AC_consistent/config_g0_23_2d7c34f0.json` | `results/gate0_AC_without_tenure/config_gate0_AC_2d7c34f0.json` |
+| `results/g0_AC_consistent/g0_bang_duong_cong.csv` | `results/gate0_AC_without_tenure/gate0_learning_curve_table.csv` |
+| `results/g0_AC_consistent/g0_cung_ho.csv` | `results/gate0_AC_without_tenure/gate0_same_family.csv` |
+| `results/g0_AC_consistent/g0_doi_chung_xao_tron.csv` | `results/gate0_AC_without_tenure/gate0_shuffled_source_control.csv` |
+| `results/g0_AC_consistent/g0_ket_luan.txt` | `results/gate0_AC_without_tenure/gate0_conclusion.txt` |
+| `results/g0_AC_consistent/g0_kiem_dinh_GO.csv` | `results/gate0_AC_without_tenure/gate0_tests.csv` |
+| `results/g0_AC_consistent/results_g0_AC_2d7c34f0_cpu.csv` | `results/gate0_AC_without_tenure/results_gate0_AC_2d7c34f0_cpu.csv` |
+| `results/g0_AC_consistent/results_g0_AC_2d7c34f0_rankrf.csv` | `results/gate0_AC_without_tenure/results_gate0_AC_2d7c34f0_rankrf.csv` |
+| `results/g0_AC_consistent/results_g0_AC_49df37eb_TabPFN.csv` | `results/gate0_AC_without_tenure/results_gate0_AC_49df37eb_TabPFN.csv` |
 | `results/g0_tie_neutral/AB/config_g0_23_8cbc7623.json` | `results/gate0_tie_neutral/AB/config_gate0_AB_8cbc7623.json` |
 | `results/g0_tie_neutral/AB/results_g0_AB_8cbc7623_RANKAVG_RANKAVG_RF_tie_neutral.csv` | `results/gate0_tie_neutral/AB/results_gate0_AB_8cbc7623_RANKAVG_RANKAVG_RF_tie_neutral.csv` |
 | `results/g0_tie_neutral/AB/splits_A_R30.json` | `results/gate0_tie_neutral/AB/splits_A_R30.json` |

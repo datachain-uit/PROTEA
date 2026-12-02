@@ -1,0 +1,65 @@
+{
+ "R": 30,
+ "ks": [
+  10,
+  20,
+  50,
+  100,
+  200,
+  500
+ ],
+ "full": true,
+ "concept_set": "consistent",
+ "source_model": "LR(C=1) + C1 rank",
+ "LR": {
+  "C": 1.0,
+  "max_iter": 3000
+ },
+ "RF": {
+  "n_estimators": 300
+ },
+ "XGB": {
+  "n_estimators": 300,
+  "max_depth": 4,
+  "learning_rate": 0.05,
+  "subsample": 0.8
+ },
+ "TabPFN": {
+  "version": "v2",
+  "n_estimators": 4,
+  "max_train": 10000
+ },
+ "CAT": {
+  "iterations": 500,
+  "depth": 6,
+  "learning_rate": 0.05
+ },
+ "STACK": {
+  "base": [
+   "LR",
+   "RF",
+   "XGB"
+  ],
+  "meta": "LR",
+  "cv": "min(5, n_pos, n_neg); 3 when k = all"
+ },
+ "RANKAVG": {
+  "grid": [
+   0,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ]
+ },
+ "ANCHOR": {
+  "lam": 1.0
+ },
+ "SHUF_seed": 0,
+ "pair": "AC",
+ "methods": [
+  "RANKAVG_RF",
+  "RANKAVG_RF_SHUF"
+ ],
+ "cfg": "2d7c34f0"
+}

@@ -188,6 +188,7 @@ Result files and the parts of the paper they support:
 | Sect. 5.6: C1 versus C1_MID; CORAL at L0; PRESEL in 12 cases | `results/c1_sensitivity/c1_main_tests.csv`, `results/c1_sensitivity/c1_secondary_tests.csv` (Gate 0 rows; for the K2-L0 rows see deviation entry 56); `results/k2_coral/coral_covariance_split_summary.csv`, `results/k2_coral/concept_variance.csv`; `results/gate0_supplement/` |
 | Sect. 3: independent re-run on a second machine | `docs/deviation_list.md`, entries 22, 26, 27, 38, 42, 43 |
 | Sect. 6: PR-AUC of the strongest baseline with 10 labels and the gain from 10 more labels | `results/gate0/*/gate0_learning_curve_table.csv`, `results/gate0_summary/learning_curves.csv` |
+| Sect. 6: post hoc A-C mapping without tenure (chosen after seeing the univariate directions) | `results/gate0_AC_without_tenure/gate0_tests.csv`, `results/gate0_AC_without_tenure/gate0_learning_curve_table.csv` (with tenure: `results/gate0/AC/gate0_tests.csv`); deviation list, entries 1 and 58 |
 
 `results/k2_first_run/` holds the K2 run made under the rule as first registered; its aggregated files were produced by
 the version of `src/k2_eval.py` in force at that time, and `src/k2_registered_rule.py` applies that rule to both runs.
