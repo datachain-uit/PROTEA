@@ -43,13 +43,21 @@ docs/       deviation list, TB-HTL v0 specification, map of original names, sour
 
 The method names in the code and in the result files are: target-only `LR`, `RF`, `XGB`, `XGB_SMALLK`, `CAT`
 (CatBoost), `STACK`, `LightGBM`, `AdaBoost`, `TabPFN` (TabPFN v2), `PRESEL`; transfer `ZS` (zero-shot), `STK_LR`,
-`STK_XGB`, `OFF_XGB`, `DAUME_LR`, `RANKAVG`, `ANCHOR_LR`, `RANKAVG_RF`, `CORAL`, `TRADA`; the two-branch model `TBHTL`
-(TB-HTL in the paper, TB-HTL v0 in the pre-registration files) with ablations `TBHTL_mC1`, `TBHTL_mC2`, `TBHTL_mC4`;
-the suffix `_SHUF` marks the shuffled-label controls.
+`STK_XGB`, `OFF_XGB`, `DAUME_LR`, `RANKAVG`, `ANCHOR_LR`, `RANKAVG_RF`, `CORAL`, `TRADA`; the two-branch heterogeneous
+transfer learning model `TBHTL` (TB-HTL in the paper, TB-HTL v0 in the pre-registration files) with ablations
+`TBHTL_mC1`, `TBHTL_mC2`, `TBHTL_mC4`; the suffix `_SHUF` marks the shuffled-label controls.
+The strongest target-only baseline is the best of LR, RF, XGB, CAT, STACK and TabPFN by mean test PR-AUC at each k; in K2
+the pre-registered set also contains XGB_SMALLK, LightGBM and AdaBoost, none of which was the best in any cell
+(`results/k2/k2_learning_curve.csv`).
 
 ## Installation
 
-Python 3.13 (the CPU runs used Python 3.13 with the versions pinned in `requirements.txt`).
+Python 3.13 with the versions pinned in `requirements.txt`, the environment of the independent re-run. The configuration
+files of the K2, Gate 0, C1 sensitivity and TrAdaBoost runs do not record library versions; those of the Gate 0 supplement
+record Python 3.12.10 on Windows (`results/gate0_supplement/config_*.json`). The C1 sensitivity, TrAdaBoost and Gate 0
+supplement runs used Python 3.12.10 with older library versions (deviation list, entry 27). The independent re-run with the
+pinned versions reproduced the C1 results value by value, the TrAdaBoost results with the same conclusions, and the
+pipeline check of the Gate 0 supplement (target B, 42 values) within 1e-16 (entries 27, 38, 42, 43).
 
 ```bash
 pip install -r requirements.txt
